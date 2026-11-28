@@ -5,5 +5,5 @@ WORKDIR /app
 COPY . .
 RUN composer install --no-dev --no-interaction
 RUN touch database/database.sqlite && php artisan migrate --force
-EXPOSE 8001
-CMD php artisan serve --host=0.0.0.0 --port=8001
+EXPOSE 8000
+CMD php artisan serve --host=0.0.0.0 --port=8000

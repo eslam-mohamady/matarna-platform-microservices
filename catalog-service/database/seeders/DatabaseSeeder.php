@@ -21,5 +21,8 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+
+        // المنتجات والتصنيفات: من غير السطر ده الداتا بيز تفضل فاضية
+        $this->call(CatalogSeeder::class);
     }
 }
