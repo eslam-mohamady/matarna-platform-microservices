@@ -1,0 +1,22 @@
+services:
+  catalog:
+    build: ./catalog-service
+    ports: ["8001:8001"]
+  users:
+    build: ./users-service
+    ports: ["8002:8002"]
+  orders:
+    build: ./orders-service
+    ports: ["8003:8003"]
+    environment:
+      CATALOG_URL: http://catalog:8001
+      USERS_URL: http://users:8002
+      NOTIFICATIONS_URL: http://notifications:8004
+  notifications:
+    build: ./notifications-service
+    ports: ["8004:8004"]
+  payments:
+    build: ./payments-service
+    ports: ["8005:8005"]
+    environment:
+      ORDERS_URL: http://orders:8003
